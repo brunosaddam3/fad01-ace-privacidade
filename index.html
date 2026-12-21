@@ -1,56 +1,51 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Política de Privacidade - FAD-01 ACE</title>
-  <style>
-    body { font-family: Arial, sans-serif; line-height: 1.6; color: #222; max-width: 800px; margin: 0 auto; padding: 24px; background: #f9fafb; }
-    .card { background: #fff; padding: 28px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    h1 { color: #0f4c81; margin-top: 0; }
-    h2 { color: #0f4c81; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 24px; }
-    ul { padding-left: 20px; }
-    footer { margin-top: 32px; font-size: 0.9em; color: #555; border-top: 1px solid #e5e7eb; padding-top: 16px; }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — VigiCampoBR</title>
 </head>
 <body>
-  <div class="card">
-    <h1>Política de Privacidade — FAD-01 ACE</h1>
-    <p><strong>Última atualização:</strong> Dezembro de 2026</p>
-    <p>Esta Política de Privacidade descreve como o aplicativo <strong>FAD-01 ACE</strong> coleta, utiliza, armazena e protege os dados dos seus usuários, em conformidade com a <strong>Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018)</strong> e as diretrizes da Google Play Store.</p>
+  <main>
+    <h1>Política de Privacidade — VigiCampoBR</h1>
+    <p><strong>Última atualização:</strong> 21 de dezembro de 2026</p>
 
-    <h2>1. Dados Coletados</h2>
+    <p>
+      O <strong>VigiCampoBR</strong> é uma ferramenta de apoio operacional para vigilância em saúde,
+      gestão de campo, supervisão, triagem de notificações SINAN e segurança de equipes.
+      Não é um sistema oficial do Ministério da Saúde nem substitui bases governamentais obrigatórias.
+    </p>
+
+    <h2>1. Dados tratados e finalidades</h2>
     <ul>
-      <li><strong>Dados de conta e perfil:</strong> nome completo, e-mail, telefone, matrícula/ID funcional e perfil de acesso (Agente, Supervisor, Enfermagem ou Administrador).</li>
-      <li><strong>Localização (GPS):</strong> coordenadas geográficas, precisão e horário, capturados apenas durante o trabalho de campo para prova de trabalho (inspeções/quarteirões) e no modo <em>Bandeira Amarela (GPS Live)</em> quando ativado pelo agente.</li>
-      <li><strong>Câmera e fotos:</strong> imagens de fichas do SINAN e registros fotográficos de <em>antes e depois</em> de retornos de visita.</li>
-      <li><strong>Registros operacionais:</strong> boletins FAD-01/02/04/07, Reconhecimento Geográfico (RG), busca ativa de escorpiões, PE/BRI, reclamações, casos positivos e retornos de visita.</li>
+      <li><strong>Autenticação e perfis:</strong> identificação de agentes, supervisores, enfermagem/técnicos e administração vinculada ao município.</li>
+      <li><strong>Perfil profissional e campos opcionais:</strong> foto de perfil (avatar), data de admissão, escolaridade, canais de contato e, de forma estritamente opcional (com <em>"Prefiro não informar"</em>), identidade de gênero, orientação sexual e estado civil.</li>
+      <li><strong>Operação e SINAN:</strong> registros de campo, categorias de notificação, fotos de fichas e áudios com transcrição opcional e edição manual.</li>
+      <li><strong>Localização e apoio:</strong> coordenadas GPS na <em>Bandeira Amarela</em> (restrita a agentes, supervisores e <code>admin_dev</code> do mesmo município, sem enfermagem interna) e no <em>Pedido de Apoio</em> (envio direto de áudio ao encerrar a gravação, com fila offline).</li>
     </ul>
 
-    <h2>2. Finalidade do Uso dos Dados</h2>
-    <p>Os dados são utilizados exclusivamente para gestão operacional de campo, controle vetorial (PNCD), vigilância entomológica e epidemiológica, além da comunicação interna entre agentes de combate às endemias, supervisão e equipe de enfermagem.</p>
+    <h2>2. Armazenamento offline e sincronização</h2>
+    <p>
+      Para funcionar sem internet, o aplicativo utiliza armazenamento local (<code>Dexie.js</code>) com
+      fila de sincronização para o Supabase, respeitando o escopo municipal e o perfil de cada usuário.
+    </p>
 
-    <h2>3. Armazenamento e Segurança</h2>
-    <p>O aplicativo opera em modo <strong>offline-first</strong>, armazenando dados localmente no dispositivo (IndexedDB / Dexie.js). Quando há conexão com a internet, os dados são sincronizados via conexão criptografada (HTTPS) com servidor seguro (Supabase), protegido por políticas de controle de acesso por perfil (Row Level Security — RLS).</p>
-
-    <h2>4. Retenção e Expiração Automática</h2>
+    <h2>3. Retenção e eliminação automática</h2>
     <ul>
-      <li><strong>Fotos de retorno de visita (antes e depois):</strong> ficam disponíveis por até <strong>7 dias</strong> ou são removidas automaticamente do servidor após o download e confirmação pela supervisão.</li>
-      <li><strong>Contas inativas:</strong> contas sem acesso há mais de <strong>90 dias</strong> — exceto aquelas marcadas no modo <em>Estou de férias</em> nas Configurações — têm seus dados e acesso removidos automaticamente.</li>
+      <li><strong>Áudios operacionais:</strong> excluídos do app e do servidor em 3 dias (preservando eventual transcrição).</li>
+      <li><strong>Fotos do SINAN:</strong> excluídas 7 dias após o recebimento pela supervisão.</li>
+      <li><strong>Solicitações de conta:</strong> removidas do app e do servidor 24 horas após a decisão (aprovada ou recusada).</li>
+      <li><strong>Avatar de perfil:</strong> troca limitada a 120 dias (salvo exceção administrativa), apagando a imagem anterior ao substituir.</li>
     </ul>
 
-    <h2>5. Exclusão de Conta e Direitos do Usuário</h2>
-    <p>O usuário pode consultar, atualizar seus dados (como telefone e e-mail) e <strong>excluir sua própria conta</strong> a qualquer momento diretamente no aplicativo, acessando a engrenagem de <strong>Configurações &gt; Excluir minha conta</strong>. Também é possível solicitar a exclusão pelos canais de contato abaixo.</p>
-
-    <h2>6. Contato do Responsável</h2>
-    <p><strong>Desenvolvedor:</strong> Bruno Vinicius Rosa<br>
-       <strong>Localidade:</strong> Jataizinho – Paraná, Brasil<br>
-       <strong>E-mail:</strong> Brunosaddam3@gmail.com<br>
-       <strong>Telefone:</strong> (43) 99914-6029</p>
-
-    <footer>
-      © 2026 Bruno Vinicius Rosa — Todos os direitos reservados.
-    </footer>
-  </div>
+    <h2>4. Direitos do titular (LGPD) e contato</h2>
+    <p>
+      Solicitações de acesso, correção, revisão de consentimento ou eliminação podem ser feitas com o
+      responsável técnico: <strong>Bruno Vinicius Rosa</strong> — Jataizinho, PR —
+      <a href="mailto:Brunosaddam3@gmail.com">Brunosaddam3@gmail.com</a> |
+      <a href="https://www.instagram.com/brunosaddam/" target="_blank" rel="noopener noreferrer">Instagram</a> |
+      <a href="https://www.facebook.com/BrunnoSaddam/" target="_blank" rel="noopener noreferrer">Facebook</a>.
+    </p>
+  </main>
 </body>
 </html>
